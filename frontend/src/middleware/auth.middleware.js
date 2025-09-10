@@ -1,7 +1,6 @@
 export const authUser = () => {
   try {
     const token = JSON.parse(localStorage.getItem("userToken")); // no need for JSON.parse if it's just a string
-    console.log("Stored token:", token);
 
     if (token) {
       return { isAuthontication: true, token };
@@ -9,7 +8,6 @@ export const authUser = () => {
       return { isAuthontication: false };
     }
   } catch (error) {
-    console.error("Error reading userToken:", error);
     return { isAuthontication: false };
   }
 };

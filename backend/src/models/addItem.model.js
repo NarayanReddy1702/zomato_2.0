@@ -1,6 +1,6 @@
-import {mongoose,Schema,model} from "mongoose"
+import {mongoose} from "mongoose"
 
-const foodSchema = new Schema({
+const foodSchema = new mongoose.Schema({
     name:{
         type:String,
         required:true
@@ -28,6 +28,6 @@ const foodSchema = new Schema({
 },{timestamps:true})
 
 
-const FoodItem=model("foodItem",foodSchema)
+const FoodItem=mongoose.model("foodItem",foodSchema)
 
 export default FoodItem

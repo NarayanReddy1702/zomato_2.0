@@ -15,7 +15,6 @@ const Home = () => {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const videoRefs = useRef([]) // holds DOM nodes for videos
-console.log(allFoodItems);
 
 
   useEffect(()=>{
@@ -91,7 +90,6 @@ const handleLogOut = async () => {
       },2000)
     }
   } catch (error) {
-    console.error("Logout error:", error);
     toast.error(error.response?.data?.message || "Logout failed!");
   }
 };
@@ -99,10 +97,8 @@ const handleLogOut = async () => {
 const handleLike = async(item)=>{
    const res = await axios.post(`${BASE_URL}/food/like`,{foodId:item._id},{withCredentials:true})
     if(res.data.like){
-            console.log("Video liked");
             setAllFoodItems((prev) => prev.map((v) => v._id === item._id ? { ...v, likeCount: v.likeCount + 1 } : v))
         }else{
-            console.log("Video unliked");
             setAllFoodItems((prev) => prev.map((v) => v._id === item._id ? { ...v, likeCount: v.likeCount - 1 } : v))
         }
 }
@@ -110,10 +106,8 @@ const handleLike = async(item)=>{
 const handleSave= async (item)=>{
    const res = await axios.post(`${BASE_URL}/food/save`,{foodId:item._id},{withCredentials:true})
     if(res.data.save){
-            console.log("Video saved");
             setAllFoodItems((prev) => prev.map((v) => v._id === item._id ? { ...v, saveCount: v.saveCount + 1 } : v))
         }else{
-            console.log("Video unsaved");
             setAllFoodItems((prev) => prev.map((v) => v._id === item._id ? { ...v, saveCount: v.saveCount - 1 } : v))
         }
 }

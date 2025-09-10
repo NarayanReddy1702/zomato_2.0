@@ -5,7 +5,6 @@ import { authUser, foodPartnerAddItem } from "../middleware/auth.middleware.js"
 
 const ProtectRouter = ({children}) => {
     const {isAuthontication} = authUser()
-    console.log(isAuthontication);
     if(!isAuthontication){
    return <Navigate to={"/user/login"}/>
     }else{

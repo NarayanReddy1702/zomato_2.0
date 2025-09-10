@@ -103,7 +103,9 @@ async function saveVideo(req, res) {
 
 async function saveFood(req, res) {
   const user = req.user;
-  const savedFoods = await Save.find({ userId: user._id }).populate("foodItem");
+  console.log(user);
+  
+  const savedFoods = await Save.find({ userId:user._id }).populate("foodId");
   if (!savedFoods || savedFoods.length === 0) {
     return res.status(404).json({ message: "No saved foods found" });
   }
